@@ -89,13 +89,13 @@ describe('release delivery hardening contracts', () => {
 		expect(packageJson.overrides).toEqual({
 			'@astrojs/language-server': '2.16.14',
 			'brace-expansion': '5.0.12',
+			'cross-spawn': '7.1.2',
 			devalue: '5.9.3',
 			'fast-uri': '3.1.9',
-			glob: '14.0.6',
 			'ip-address': '10.5.0',
 			'js-yaml': '4.3.2',
 			'mdast-util-to-hast': '13.2.1',
-			minimatch: '11.0.1',
+			minimatch: '11.0.12',
 			nanoid: '3.3.18',
 			'postcss-selector-parser': '7.1.6',
 			sharp: '0.35.5',
@@ -126,7 +126,9 @@ describe('release delivery hardening contracts', () => {
 			read('.github/workflows/security-audit.yml'),
 		]);
 
-		expect(packageJson.scripts['audit:deps']).toBe('bun audit --ignore GHSA-ch52-4w7c-c8xp');
+		expect(packageJson.scripts['audit:deps']).toBe(
+			'bun audit --ignore GHSA-4x64-245j-54h4 --ignore GHSA-2xp8-p559-r942 --ignore GHSA-9j36-46c5-8qff'
+		);
 		expect(packageJson.scripts['validate:quality']).not.toContain('audit:deps');
 		expect(packageJson.scripts['validate:quality']).not.toMatch(/\bbun audit\b/);
 		expect(ci).not.toContain('audit:deps');
