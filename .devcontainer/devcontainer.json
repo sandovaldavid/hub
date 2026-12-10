@@ -28,7 +28,7 @@
 	"init": true,
 	"runArgs": ["--security-opt", "label=disable", "--ipc=host"],
 	"features": {
-		"ghcr.io/devcontainers/features/common-utils:2.7.1": {
+		"ghcr.io/devcontainers/features/common-utils:2.7.2": {
 			"installZsh": true,
 			"configureZshAsDefaultShell": true,
 			"installOhMyZsh": false,
