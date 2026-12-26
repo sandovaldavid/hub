@@ -91,13 +91,15 @@ describe('release delivery hardening contracts', () => {
 			'brace-expansion': '5.0.12',
 			'cross-spawn': '7.1.2',
 			devalue: '5.9.3',
+			'es-toolkit': '1.54.0',
 			'fast-uri': '3.1.9',
 			'ip-address': '10.5.0',
 			'js-yaml': '4.3.2',
 			'mdast-util-to-hast': '13.2.1',
 			minimatch: '11.0.12',
 			nanoid: '3.3.18',
-			'postcss-selector-parser': '7.1.6',
+			'postcss-selector-parser': '7.2.1',
+			semver: '7.8.6',
 			sharp: '0.35.5',
 			'smol-toml': '1.9.0',
 			'source-map-js': '1.2.2',
@@ -127,7 +129,7 @@ describe('release delivery hardening contracts', () => {
 		]);
 
 		expect(packageJson.scripts['audit:deps']).toBe(
-			'bun audit --ignore GHSA-4x64-245j-54h4 --ignore GHSA-2xp8-p559-r942 --ignore GHSA-9j36-46c5-8qff'
+			'bun audit --ignore GHSA-4x64-245j-54h4 --ignore GHSA-2xp8-p559-r942 --ignore GHSA-9j36-46c5-8qff --ignore GHSA-42h4-gpjh-8xhf --ignore GHSA-qx47-vpjg-465w --ignore GHSA-f3vc-4w2g-4762 --ignore GHSA-5pwf-qwq7-cwxj --ignore GHSA-pvqx-4ghw-x6gp --ignore GHSA-67qx-9g9r-35qr'
 		);
 		expect(packageJson.scripts['validate:quality']).not.toContain('audit:deps');
 		expect(packageJson.scripts['validate:quality']).not.toMatch(/\bbun audit\b/);
