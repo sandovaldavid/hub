@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.0](https://github.com/sandovaldavid/hub/compare/v2.1.0...v2.2.0) (2026-12-26)
+
+
+### Features
+
+* **profile:** align positioning and links ([#263](https://github.com/sandovaldavid/hub/issues/263)) ([6cc82c0](https://github.com/sandovaldavid/hub/commit/6cc82c008c99f32f06ac7b8a5a9978a507b81c21))
+
+
+### Bug Fixes
+
+* **deps:** resolve audit advisories ([#264](https://github.com/sandovaldavid/hub/issues/264)) ([4b6b950](https://github.com/sandovaldavid/hub/commit/4b6b950023f487b0dc8fc53dd9ec93d8220ea29b))
+
 ## [2.1.0](https://github.com/sandovaldavid/hub/compare/v2.0.0...v2.1.0) (2026-12-10)
 
 
