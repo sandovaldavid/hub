@@ -1,8 +1,7 @@
 {
 	"profile": {
-		"tagline": "Software Engineer · Backend-focused",
-		"bio": "I'm a Software Engineer focused on backend development, with hands-on frontend experience. I work mainly with .NET/C# and Angular/TypeScript across APIs, integrations, data access, and frontend features.",
-		"availability": "Open to software engineering opportunities",
+		"tagline": "Software Engineer (.NET & Angular)",
+		"bio": "Backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript). Remote from Peru (UTC-5).",
 		"location": "Piura, Peru · UTC-5",
 		"workMode": "Remote · Peru",
 		"languages": "English · Spanish",
@@ -25,7 +24,7 @@
 	},
 	"cta": {
 		"heading": "Work & contact",
-		"description": "Explore my portfolio, download my resume, or email me about software engineering opportunities or collaborations.",
+		"description": "Explore my portfolio, download my resume, or email me about software engineering work or collaborations.",
 		"portfolio": {
 			"title": "Portfolio",
 			"description": "Professional experience, selected projects, and detailed engineering work.",
@@ -39,10 +38,10 @@
 	},
 	"contact": {
 		"title": "Let's talk",
-		"message": "Email me about software engineering opportunities or collaborations.",
+		"message": "Email me about software engineering work or collaborations.",
 		"buttonText": "Send email",
 		"heading": "Contact",
-		"emailSubject": "Software engineering opportunity"
+		"emailSubject": "Software engineering inquiry"
 	},
 	"projects": {
 		"title": "Featured projects",
@@ -57,13 +56,13 @@
 		"sectionsLabel": "David Sandoval professional profile sections"
 	},
 	"seo": {
-		"title": "David Sandoval | Software Engineer",
-		"description": "David Sandoval is a backend-oriented Software Engineer with hands-on frontend experience. Explore his portfolio, GitHub, resume, and professional contact links.",
-		"socialDescription": "David Sandoval — Software Engineer focused on backend systems, with hands-on frontend experience. Portfolio, GitHub, resume, and contact.",
-		"ogImageAlt": "David Sandoval — Software Engineer",
-		"twitterImageAlt": "David Sandoval — Software Engineer",
+		"title": "David Sandoval | Software Engineer (.NET & Angular)",
+		"description": "David Sandoval is a backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript). Remote from Peru (UTC-5).",
+		"socialDescription": "David Sandoval | Software Engineer (.NET & Angular) — Backend-oriented engineer with hands-on frontend experience. Portfolio, resume, GitHub, LinkedIn, and email.",
+		"ogImageAlt": "David Sandoval | Software Engineer (.NET & Angular)",
+		"twitterImageAlt": "David Sandoval | Software Engineer (.NET & Angular)",
 		"twitterLabel1": "Professional focus",
-		"twitterData1": "Backend systems · Frontend experience",
+		"twitterData1": ".NET & Angular · Backend-oriented",
 		"ogLocale": "en_US"
 	},
 	"share": {

@@ -4,10 +4,6 @@ const portfolioUrl = 'https://sandovaldavid.com';
 const githubUrl = 'https://github.com/sandovaldavid';
 const socialUrls = {
 	linkedin: 'https://www.linkedin.com/in/jdsandovals',
-	instagram: 'https://www.instagram.com/david.sandovals',
-	twitter: 'https://x.com/davidsandoval_s',
-	youtube: 'https://www.youtube.com/@davidsandoval.s',
-	tiktok: 'https://www.tiktok.com/@davidsandoval.s',
 } as const;
 
 const usernameFromUrl = (url: string): string => {
@@ -18,10 +14,6 @@ const usernameFromUrl = (url: string): string => {
 
 const socialUsernames = {
 	linkedin: usernameFromUrl(socialUrls.linkedin),
-	instagram: usernameFromUrl(socialUrls.instagram),
-	twitter: usernameFromUrl(socialUrls.twitter),
-	youtube: usernameFromUrl(socialUrls.youtube),
-	tiktok: usernameFromUrl(socialUrls.tiktok),
 } as const;
 
 export const siteConfig = {
@@ -30,7 +22,6 @@ export const siteConfig = {
 	name: 'David Sandoval',
 	shortName: 'David Sandoval',
 	email: 'hello@sandovaldavid.com',
-	twitterHandle: socialUsernames.twitter,
 
 	url: siteOrigin,
 	portfolioUrl,
@@ -38,14 +29,7 @@ export const siteConfig = {
 	socialUrls,
 	socialUsernames,
 	// `portfolioUrl` identifies David's canonical website; `sameAs` lists approved profiles.
-	sameAs: [
-		socialUrls.linkedin,
-		githubUrl,
-		socialUrls.instagram,
-		socialUrls.twitter,
-		socialUrls.youtube,
-		socialUrls.tiktok,
-	],
+	sameAs: [socialUrls.linkedin, githubUrl],
 	resume: {
 		en: 'https://sandovaldavid.com/resume/david-sandoval-resume.pdf',
 		es: 'https://sandovaldavid.com/resume/david-sandoval-resume-es.pdf',

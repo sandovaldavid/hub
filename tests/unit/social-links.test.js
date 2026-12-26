@@ -8,11 +8,11 @@ const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
 describe('social link configuration', () => {
 	test('resolves a link by id regardless of array position', () => {
-		const youtube = getRequiredSocialLink('youtube');
+		const linkedin = getRequiredSocialLink('linkedin');
 
-		expect(youtube.id).toBe('youtube');
-		expect(youtube.url).toContain('youtube.com');
-		expect(socialLinks.indexOf(youtube)).toBeGreaterThanOrEqual(0);
+		expect(linkedin.id).toBe('linkedin');
+		expect(linkedin.url).toContain('linkedin.com');
+		expect(socialLinks.indexOf(linkedin)).toBeGreaterThanOrEqual(0);
 	});
 
 	test('throws a clear error when a required link is missing', () => {
@@ -21,43 +21,27 @@ describe('social link configuration', () => {
 		);
 	});
 
-	test('keeps the primary category focused and ordered', () => {
+	test('keeps the primary category focused on recruiter-relevant links', () => {
 		const primary = socialLinks.filter(link => link.priority === 'primary');
 
 		expect(primary.map(link => link.id)).toEqual(['website', 'linkedin', 'github']);
-		expect(primary.length).toBeLessThanOrEqual(5);
+		expect(socialLinks.map(link => link.id)).toEqual(['website', 'linkedin', 'github']);
 	});
 
 	test('keeps profile labels aligned with their public profile slugs', () => {
-		for (const id of ['linkedin', 'twitter', 'instagram', 'youtube', 'tiktok']) {
-			const link = getRequiredSocialLink(id);
-			const slug = new URL(link.url).pathname.split('/').filter(Boolean).at(-1);
-			const normalizedSlug = slug?.startsWith('@') ? slug : `@${slug}`;
+		const link = getRequiredSocialLink('linkedin');
+		const slug = new URL(link.url).pathname.split('/').filter(Boolean).at(-1);
+		const normalizedSlug = slug?.startsWith('@') ? slug : `@${slug}`;
 
-			expect(link.username).toBe(normalizedSlug);
-		}
+		expect(link.username).toBe(normalizedSlug);
 	});
 
-	test('publishes only approved secondary channels', () => {
-		const secondary = socialLinks
-			.filter(link => link.priority === 'secondary')
-			.map(link => link.id);
+	test('excludes secondary non-recruiter social channels', () => {
+		const secondary = socialLinks.filter(link => link.priority === 'secondary');
 
-		expect(secondary).toEqual(['youtube', 'tiktok', 'instagram', 'twitter']);
-		expect(socialLinks.some(link => link.id === 'facebook')).toBe(false);
-	});
-
-	test('uses the migrated X handle and approved creator handles', () => {
-		expect(getRequiredSocialLink('twitter')).toMatchObject({
-			url: 'https://x.com/davidsandoval_s',
-			username: '@davidsandoval_s',
-		});
-		expect(getRequiredSocialLink('instagram')).toMatchObject({
-			url: 'https://www.instagram.com/david.sandovals',
-			username: '@david.sandovals',
-		});
-		for (const id of ['youtube', 'tiktok']) {
-			expect(getRequiredSocialLink(id).username).toBe('@davidsandoval.s');
+		expect(secondary).toEqual([]);
+		for (const id of ['facebook', 'youtube', 'tiktok', 'instagram', 'twitter']) {
+			expect(socialLinks.some(link => link.id === id)).toBe(false);
 		}
 	});
 
@@ -82,10 +66,6 @@ describe('social link configuration', () => {
 			'social-button--website',
 			'social-button--linkedin',
 			'social-button--github',
-			'social-button--x',
-			'social-button--instagram',
-			'social-button--youtube',
-			'social-button--tiktok',
 		]) {
 			expect(stylesSource).toContain(`.${platformClass}`);
 			expect(stylesSource).toContain(`.${platformClass}:hover`);
