@@ -34,42 +34,6 @@ export const socialLinks: SocialLink[] = [
 		analyticsId: 'social_github_opened',
 		conversionEvent: 'github_opened',
 	},
-	{
-		id: 'youtube',
-		platform: 'youtube',
-		label: 'YouTube',
-		url: siteConfig.socialUrls.youtube,
-		username: siteConfig.socialUsernames.youtube,
-		priority: 'secondary',
-		analyticsId: 'social_youtube_opened',
-	},
-	{
-		id: 'tiktok',
-		platform: 'tiktok',
-		label: 'TikTok',
-		url: siteConfig.socialUrls.tiktok,
-		username: siteConfig.socialUsernames.tiktok,
-		priority: 'secondary',
-		analyticsId: 'social_tiktok_opened',
-	},
-	{
-		id: 'instagram',
-		platform: 'instagram',
-		label: 'Instagram',
-		url: siteConfig.socialUrls.instagram,
-		username: siteConfig.socialUsernames.instagram,
-		priority: 'secondary',
-		analyticsId: 'social_instagram_opened',
-	},
-	{
-		id: 'twitter',
-		platform: 'twitter',
-		label: 'X',
-		url: siteConfig.socialUrls.twitter,
-		username: siteConfig.socialUsernames.twitter,
-		priority: 'secondary',
-		analyticsId: 'social_x_opened',
-	},
 ];
 
 export const getRequiredSocialLink = (id: SocialLink['id']): SocialLink => {

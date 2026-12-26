@@ -34,16 +34,16 @@ test.describe('Home page', () => {
 		);
 		await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
 			'content',
-			'David Sandoval | Software Engineer'
+			'David Sandoval | Software Engineer (.NET & Angular)'
 		);
 		await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
 			'content',
-			/David Sandoval.*Software Engineer/
+			/David Sandoval.*Software Engineer \(\.NET & Angular\)/
 		);
 		await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /.+/);
 		await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
 			'content',
-			'David Sandoval — Software Engineer'
+			'David Sandoval | Software Engineer (.NET & Angular)'
 		);
 	});
 
@@ -75,8 +75,8 @@ test.describe('Home page', () => {
 		await page.goto('/');
 
 		await expect(page.getByRole('heading', { level: 1, name: 'David Sandoval' })).toBeVisible();
-		await expect(page.getByText('Software Engineer · Backend-focused')).toBeVisible();
-		await expect(page.getByText('Open to software engineering opportunities')).toBeVisible();
+		await expect(page.getByText('Software Engineer (.NET & Angular)')).toBeVisible();
+		await expect(page.locator('.hero-card__availability')).toHaveCount(0);
 		await expectProfileMetadata(page, [
 			['Piura, Peru', 'UTC-5'],
 			['English', 'Spanish'],
@@ -84,7 +84,7 @@ test.describe('Home page', () => {
 		]);
 		await expect(
 			page.getByText(
-				"I'm a Software Engineer focused on backend development, with hands-on frontend experience. I work mainly with .NET/C# and Angular/TypeScript across APIs, integrations, data access, and frontend features."
+				'Backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript). Remote from Peru (UTC-5).'
 			)
 		).toBeVisible();
 
@@ -102,13 +102,11 @@ test.describe('Home page', () => {
 		await expect(portfolioLink).toBeVisible();
 	});
 
-	test('keeps professional profiles visually primary and restores verified Instagram routing', async ({
-		page,
-	}) => {
+	test('keeps professional profiles focused on LinkedIn and GitHub', async ({ page }) => {
 		await page.goto('/');
 
 		const socialItems = page.locator('.social-grid__item');
-		await expect(socialItems).toHaveCount(6);
+		await expect(socialItems).toHaveCount(2);
 		await expect(page.locator('.social-grid__item--wide')).toHaveCount(0);
 		await expect(page.locator('.social-button[href="https://sandovaldavid.com"]')).toHaveCount(0);
 		await expect(
@@ -117,9 +115,6 @@ test.describe('Home page', () => {
 		await expect(
 			page.locator('.social-button[href="https://github.com/sandovaldavid"]')
 		).toHaveCount(1);
-		await expect(
-			page.locator('.social-button[href="https://www.instagram.com/david.sandovals"]')
-		).toHaveCount(1);
 		await expect(socialItems.filter({ hasText: 'LinkedIn' })).toHaveAttribute(
 			'data-priority',
 			'primary'
@@ -127,10 +122,6 @@ test.describe('Home page', () => {
 		await expect(socialItems.filter({ hasText: 'GitHub' })).toHaveAttribute(
 			'data-priority',
 			'primary'
-		);
-		await expect(socialItems.filter({ hasText: 'Instagram' })).toHaveAttribute(
-			'data-priority',
-			'secondary'
 		);
 
 		const externalLinks = page.locator('main a[target="_blank"]');
@@ -226,11 +217,9 @@ test.describe('Home page', () => {
 test.describe('Spanish version (/es/)', () => {
 	test('loads natural Spanish positioning and routing', async ({ page }) => {
 		await page.goto('/es/');
-		await expect(page).toHaveTitle(/David Sandoval.*Ingeniero de Software/);
-		await expect(page.getByText('Ingeniero de Software · Orientado a backend')).toBeVisible();
-		await expect(
-			page.getByText('Disponible para oportunidades en ingeniería de software')
-		).toBeVisible();
+		await expect(page).toHaveTitle('David Sandoval | Software Engineer (.NET & Angular)');
+		await expect(page.getByText('Software Engineer (.NET & Angular)')).toBeVisible();
+		await expect(page.locator('.hero-card__availability')).toHaveCount(0);
 		await expectProfileMetadata(page, [
 			['Piura, Perú', 'UTC-5'],
 			['Inglés', 'Español'],
@@ -238,7 +227,7 @@ test.describe('Spanish version (/es/)', () => {
 		]);
 		await expect(
 			page.getByText(
-				'Soy Ingeniero de Software orientado a backend, con experiencia práctica en frontend. Trabajo principalmente con .NET/C# y Angular/TypeScript en APIs, integraciones, acceso a datos y funcionalidades frontend.'
+				'Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript). Remoto desde Perú (UTC-5).'
 			)
 		).toBeVisible();
 		await expect(page.getByRole('heading', { level: 2, name: 'Sobre mí' })).toBeVisible();

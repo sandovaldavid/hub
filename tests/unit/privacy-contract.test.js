@@ -35,14 +35,8 @@ describe('public privacy contract', () => {
 		expect(siteConfig.email, 'email').toMatch(/@sandovaldavid\.com$/);
 	});
 
-	test('exposes only approved social URL keys', () => {
-		expect(Object.keys(siteConfig.socialUrls).sort(), 'socialUrls keys').toEqual([
-			'instagram',
-			'linkedin',
-			'tiktok',
-			'twitter',
-			'youtube',
-		]);
+	test('exposes only approved recruiter-relevant social URL keys', () => {
+		expect(Object.keys(siteConfig.socialUrls).sort(), 'socialUrls keys').toEqual(['linkedin']);
 	});
 
 	test('keeps every public URL on https', () => {

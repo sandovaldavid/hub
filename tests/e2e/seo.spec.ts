@@ -7,10 +7,6 @@ const profileImageUrl = `${siteUrl}/profile/perfil.webp`;
 const expectedSameAs = [
 	'https://www.linkedin.com/in/jdsandovals',
 	'https://github.com/sandovaldavid',
-	'https://www.instagram.com/david.sandovals',
-	'https://x.com/davidsandoval_s',
-	'https://www.youtube.com/@davidsandoval.s',
-	'https://www.tiktok.com/@davidsandoval.s',
 ];
 
 const routes = [
@@ -20,14 +16,14 @@ const routes = [
 		schemaLanguage: 'en-US',
 		locale: 'en_US',
 		alternateLocale: 'es_PE',
-		title: 'David Sandoval | Software Engineer',
+		title: 'David Sandoval | Software Engineer (.NET & Angular)',
 		description:
-			'David Sandoval is a backend-oriented Software Engineer with hands-on frontend experience. Explore his portfolio, GitHub, resume, and professional contact links.',
+			'David Sandoval is a backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript). Remote from Peru (UTC-5).',
 		socialDescription:
-			'David Sandoval — Software Engineer focused on backend systems, with hands-on frontend experience. Portfolio, GitHub, resume, and contact.',
-		imageAlt: 'David Sandoval — Software Engineer',
+			'David Sandoval | Software Engineer (.NET & Angular) — Backend-oriented engineer with hands-on frontend experience. Portfolio, resume, GitHub, LinkedIn, and email.',
+		imageAlt: 'David Sandoval | Software Engineer (.NET & Angular)',
 		twitterLabel: 'Professional focus',
-		twitterData: 'Backend systems · Frontend experience',
+		twitterData: '.NET & Angular · Backend-oriented',
 		portraitAlt: 'Portrait of David Sandoval',
 	},
 	{
@@ -36,15 +32,15 @@ const routes = [
 		schemaLanguage: 'es-PE',
 		locale: 'es_PE',
 		alternateLocale: 'en_US',
-		title: 'David Sandoval | Ingeniero de Software',
+		title: 'David Sandoval | Software Engineer (.NET & Angular)',
 		description:
-			'David Sandoval es Ingeniero de Software orientado a backend, con experiencia práctica en frontend. Revisa su portafolio, GitHub, CV y canales de contacto profesional.',
+			'David Sandoval es Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript). Remoto desde Perú (UTC-5).',
 		socialDescription:
-			'David Sandoval — Ingeniero de Software orientado a backend, con experiencia práctica en frontend. Portafolio, GitHub, CV y contacto.',
-		imageAlt: 'David Sandoval — Ingeniero de Software',
+			'David Sandoval | Software Engineer (.NET & Angular) — Ingeniero orientado a backend con experiencia práctica en frontend. Portafolio, CV, GitHub, LinkedIn y correo.',
+		imageAlt: 'David Sandoval | Software Engineer (.NET & Angular)',
 		twitterLabel: 'Enfoque profesional',
 		portraitAlt: 'Retrato de David Sandoval',
-		twitterData: 'Backend · Experiencia frontend',
+		twitterData: '.NET & Angular · Orientado a backend',
 	},
 ] as const;
 
@@ -165,14 +161,8 @@ for (const route of routes) {
 				'content',
 				socialPreviewUrl
 			);
-			await expect(page.locator('meta[name="twitter:site"]')).toHaveAttribute(
-				'content',
-				'@davidsandoval_s'
-			);
-			await expect(page.locator('meta[name="twitter:creator"]')).toHaveAttribute(
-				'content',
-				'@davidsandoval_s'
-			);
+			await expect(page.locator('meta[name="twitter:site"]')).toHaveCount(0);
+			await expect(page.locator('meta[name="twitter:creator"]')).toHaveCount(0);
 			await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute(
 				'content',
 				route.imageAlt

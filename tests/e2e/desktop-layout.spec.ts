@@ -9,7 +9,7 @@ const desktopViewports = [
 
 for (const route of routes) {
 	test.describe(`responsive layout for ${route}`, () => {
-		test('centers the compact hero availability badge and portfolio action when they wrap', async ({
+		test('centers the compact hero portfolio action and omits availability badge', async ({
 			page,
 		}) => {
 			await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
@@ -17,19 +17,16 @@ for (const route of routes) {
 			await page.goto(route);
 
 			const panel = await page.locator('[data-layout-panel="profile"]').boundingBox();
-			const availability = await page.locator('.hero-card__availability').boundingBox();
+			await expect(page.locator('.hero-card__availability')).toHaveCount(0);
 			const portfolio = await page
 				.locator('.hero-card__identity-actions .hero-card__primary-action')
 				.boundingBox();
 			expect(panel).not.toBeNull();
-			expect(availability).not.toBeNull();
 			expect(portfolio).not.toBeNull();
 
 			const panelCenter = (panel?.x ?? 0) + (panel?.width ?? 0) / 2;
-			for (const box of [availability, portfolio]) {
-				const elementCenter = (box?.x ?? 0) + (box?.width ?? 0) / 2;
-				expect(Math.abs(elementCenter - panelCenter)).toBeLessThanOrEqual(2);
-			}
+			const elementCenter = (portfolio?.x ?? 0) + (portfolio?.width ?? 0) / 2;
+			expect(Math.abs(elementCenter - panelCenter)).toBeLessThanOrEqual(2);
 		});
 
 		test('keeps the desktop hierarchy balanced without horizontal overflow', async ({ page }) => {
@@ -106,13 +103,13 @@ for (const route of routes) {
 				await expect(page.locator('.profile-snapshot__separator')).toHaveCount(3);
 
 				const socialItems = page.locator('.social-grid__item');
-				await expect(socialItems).toHaveCount(6);
+				await expect(socialItems).toHaveCount(2);
 				await expect(page.locator('.social-grid__item--wide')).toHaveCount(0);
 				const socialRowCount = await socialItems.evaluateAll(elements => {
 					const rows = elements.map(element => Math.round(element.getBoundingClientRect().top));
 					return new Set(rows).size;
 				});
-				expect(socialRowCount).toBe(3);
+				expect(socialRowCount).toBe(1);
 
 				const primaryActions = page.locator('[data-layout-column="primary-actions"]');
 				const contact = page.locator('[data-layout-column="contact"]');
@@ -234,12 +231,12 @@ for (const route of routes) {
 			await expect(metadataItems).toHaveCount(3);
 
 			const mobileSocialItems = page.locator('.social-grid__item');
-			await expect(mobileSocialItems).toHaveCount(6);
+			await expect(mobileSocialItems).toHaveCount(2);
 			const mobileSocialRows = await mobileSocialItems.evaluateAll(elements => {
 				const rows = elements.map(element => Math.round(element.getBoundingClientRect().top));
 				return new Set(rows).size;
 			});
-			expect(mobileSocialRows).toBe(3);
+			expect(mobileSocialRows).toBe(1);
 
 			const primaryActions = page.locator(
 				'.work-route-card__action[data-conversion-position="primary-cta"]'

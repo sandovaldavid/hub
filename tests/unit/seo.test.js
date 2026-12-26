@@ -18,8 +18,8 @@ describe('human-first SEO contract', () => {
 			read('src/app/layouts/Layout.astro'),
 		]);
 
-		expect(english.seo.title).toBe('David Sandoval | Software Engineer');
-		expect(spanish.seo.title).toBe('David Sandoval | Ingeniero de Software');
+		expect(english.seo.title).toBe('David Sandoval | Software Engineer (.NET & Angular)');
+		expect(spanish.seo.title).toBe('David Sandoval | Software Engineer (.NET & Angular)');
 		expect(Object.keys(english.seo).sort()).toEqual(Object.keys(spanish.seo).sort());
 
 		for (const seo of [english.seo, spanish.seo]) {
@@ -34,7 +34,7 @@ describe('human-first SEO contract', () => {
 			].join(' ');
 
 			expect(metadataCopy).toContain('David Sandoval');
-			expect(metadataCopy).not.toMatch(/Angular|\.NET|TypeScript/i);
+			expect(metadataCopy).not.toMatch(/full.?stack|\bjr\.?\b|junior/i);
 			expect(metadataCopy).not.toMatch(/senior|lead|founder|certified|expert/i);
 			expect(metadataCopy).not.toMatch(/evidence|evidencia|unconfirmed|no confirmada/i);
 			expect(metadataCopy).not.toMatch(
@@ -43,22 +43,22 @@ describe('human-first SEO contract', () => {
 			expect(seo).not.toHaveProperty('keywords');
 		}
 
-		expect(english.seo.description).toMatch(
-			/David Sandoval.*backend-oriented Software Engineer.*frontend experience.*portfolio.*GitHub.*resume/i
+		expect(english.seo.description).toBe(
+			'David Sandoval is a backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript). Remote from Peru (UTC-5).'
 		);
-		expect(spanish.seo.description).toMatch(
-			/David Sandoval.*Ingeniero de Software.*backend.*frontend.*portafolio.*GitHub.*CV/i
+		expect(spanish.seo.description).toBe(
+			'David Sandoval es Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript). Remoto desde Perú (UTC-5).'
 		);
 		expect(english.seo.description).not.toMatch(/résumé/i);
 		expect(english.seo.socialDescription).not.toMatch(/résumé/i);
 		expect(english.seo.socialDescription).toMatch(
-			/^David Sandoval — Software Engineer.*backend systems.*frontend experience/i
+			/^David Sandoval \| Software Engineer \(\.NET & Angular\)/
 		);
 		expect(spanish.seo.socialDescription).toMatch(
-			/^David Sandoval — Ingeniero de Software.*backend.*frontend/i
+			/^David Sandoval \| Software Engineer \(\.NET & Angular\)/
 		);
-		expect(english.seo.ogImageAlt).toBe('David Sandoval — Software Engineer');
-		expect(spanish.seo.ogImageAlt).toBe('David Sandoval — Ingeniero de Software');
+		expect(english.seo.ogImageAlt).toBe('David Sandoval | Software Engineer (.NET & Angular)');
+		expect(spanish.seo.ogImageAlt).toBe('David Sandoval | Software Engineer (.NET & Angular)');
 		expect(english.seo.twitterImageAlt).toBe(english.seo.ogImageAlt);
 		expect(spanish.seo.twitterImageAlt).toBe(spanish.seo.ogImageAlt);
 		expect(seoData).toContain('socialDescription: t.socialDescription');
@@ -89,15 +89,10 @@ describe('human-first SEO contract', () => {
 		expect(structuredData).toContain('sameAs: [...siteConfig.sameAs]');
 		expect(structuredData).not.toContain('ponytail:');
 		expect(siteConfig).toContain("linkedin: 'https://www.linkedin.com/in/jdsandovals'");
-		expect(siteConfig).toContain("instagram: 'https://www.instagram.com/david.sandovals'");
-		expect(siteConfig).toContain("twitter: 'https://x.com/davidsandoval_s'");
-		expect(siteConfig).toContain("youtube: 'https://www.youtube.com/@davidsandoval.s'");
-		expect(siteConfig).toContain("tiktok: 'https://www.tiktok.com/@davidsandoval.s'");
-		expect(siteConfig).toContain('socialUrls.instagram');
-		expect(siteConfig).toContain('socialUrls.twitter');
-		expect(siteConfig).toContain('socialUrls.youtube');
-		expect(siteConfig).toContain('socialUrls.tiktok');
-		expect(siteConfig).not.toMatch(/jdsandoval_|facebook|whatsapp/i);
+		expect(siteConfig).toContain('sameAs: [socialUrls.linkedin, githubUrl]');
+		expect(siteConfig).not.toMatch(
+			/jdsandoval_|facebook|whatsapp|instagram|twitter|youtube|tiktok/i
+		);
 	});
 
 	test('keeps social preview metadata synchronized with the PNG asset', async () => {

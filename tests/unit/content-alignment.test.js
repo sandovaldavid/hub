@@ -23,16 +23,16 @@ describe('Hub messaging alignment contract', () => {
 			readJson('src/shared/i18n/locales/es.json'),
 		]);
 
-		expect(english.profile.tagline).toBe('Software Engineer · Backend-focused');
-		expect(spanish.profile.tagline).toBe('Ingeniero de Software · Orientado a backend');
-		expect(english.profile.tagline).not.toMatch(/\.NET|C#|Angular/i);
-		expect(spanish.profile.tagline).not.toMatch(/\.NET|C#|Angular/i);
+		expect(english.profile.tagline).toBe('Software Engineer (.NET & Angular)');
+		expect(spanish.profile.tagline).toBe('Software Engineer (.NET & Angular)');
+		expect(english.profile.tagline).not.toMatch(/full.?stack|\bjr\.?\b|junior/i);
+		expect(spanish.profile.tagline).not.toMatch(/full.?stack|\bjr\.?\b|junior/i);
 
 		expect(english.profile.bio).toBe(
-			"I'm a Software Engineer focused on backend development, with hands-on frontend experience. I work mainly with .NET/C# and Angular/TypeScript across APIs, integrations, data access, and frontend features."
+			'Backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript). Remote from Peru (UTC-5).'
 		);
 		expect(spanish.profile.bio).toBe(
-			'Soy Ingeniero de Software orientado a backend, con experiencia práctica en frontend. Trabajo principalmente con .NET/C# y Angular/TypeScript en APIs, integraciones, acceso a datos y funcionalidades frontend.'
+			'Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript). Remoto desde Perú (UTC-5).'
 		);
 		expect(english.profile.bio).not.toMatch(
 			/reliable systems|structured problem solving|evidence-driven|complex problems|engineering excellence|debugging|validation/i
@@ -41,9 +41,15 @@ describe('Hub messaging alignment contract', () => {
 			/sistemas confiables|resolución estructurada|evidencia|problemas complejos|excelencia.*ingeniería|depuración|validación/i
 		);
 
-		expect(english.profile.availability).toBe('Open to software engineering opportunities');
-		expect(spanish.profile.availability).toBe(
-			'Disponible para oportunidades en ingeniería de software'
+		expect(english.profile).not.toHaveProperty('availability');
+		expect(spanish.profile).not.toHaveProperty('availability');
+		expect(english.contact.emailSubject).toBe('Software engineering inquiry');
+		expect(spanish.contact.emailSubject).toBe('Consulta de ingeniería de software');
+		expect(JSON.stringify(english)).not.toMatch(
+			/open to work|available for hire|open to international roles|opportunities/i
+		);
+		expect(JSON.stringify(spanish)).not.toMatch(
+			/open to work|available for hire|open to international roles|disponible para oportunidades|oportunidades/i
 		);
 		expect(english.profile.location).toBe('Piura, Peru · UTC-5');
 		expect(spanish.profile.location).toBe('Piura, Perú · UTC-5');
@@ -66,8 +72,8 @@ describe('Hub messaging alignment contract', () => {
 		expect(spanish.contact.heading).toBe('Contacto');
 		expect(english.page.mainLabel).toBe('David Sandoval professional profile');
 		expect(spanish.page.mainLabel).toBe('Perfil profesional de David Sandoval');
-		expect(english.seo.ogImageAlt).toBe('David Sandoval — Software Engineer');
-		expect(spanish.seo.ogImageAlt).toBe('David Sandoval — Ingeniero de Software');
+		expect(english.seo.ogImageAlt).toBe('David Sandoval | Software Engineer (.NET & Angular)');
+		expect(spanish.seo.ogImageAlt).toBe('David Sandoval | Software Engineer (.NET & Angular)');
 
 		const publicMessaging = JSON.stringify({
 			english: {
