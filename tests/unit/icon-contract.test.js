@@ -33,13 +33,13 @@ describe('shared iconography contract', () => {
 	});
 
 	test('uses Logo v2 Micro 24 as the owned Portfolio destination', async () => {
-		const [portfolio, socialGrid, ctaData, ctaModel, ctaButtons, footer, socialLinks] =
+		const [portfolio, socialGrid, ctaData, ctaModel, quickAccess, footer, socialLinks] =
 			await Promise.all([
 				read('src/shared/assets/owned-destination/portfolio.svg'),
 				read('src/widgets/social-grid/ui/SocialGrid.astro'),
 				read('src/data/cta.ts'),
 				read('src/shared/model/cta.ts'),
-				read('src/widgets/cta-section/ui/CTAButtons.astro'),
+				read('src/widgets/quick-access/ui/QuickAccessPanel.astro'),
 				read('src/widgets/site-footer/ui/SiteFooter.astro'),
 				read('src/data/social-links.ts'),
 			]);
@@ -57,10 +57,9 @@ describe('shared iconography contract', () => {
 		expect(ctaData).toContain("id: 'portfolio'");
 		expect(ctaData).toContain("id: 'resume'");
 		expect(ctaModel).toContain("export type CtaIcon = 'portfolio' | 'briefcase';");
-		expect(ctaButtons).toContain(
-			"PortfolioIcon from '@shared/assets/owned-destination/portfolio.svg?raw'"
+		expect(quickAccess).toContain(
+			"BriefcaseIcon from '@shared/assets/cta-icons/briefcase.svg?raw'"
 		);
-		expect(ctaButtons).toContain("BriefcaseIcon from '@shared/assets/cta-icons/briefcase.svg?raw'");
 		expect(footer).toContain(
 			"PortfolioIcon from '@shared/assets/owned-destination/portfolio.svg?raw'"
 		);

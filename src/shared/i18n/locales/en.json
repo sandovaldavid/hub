@@ -1,15 +1,13 @@
 {
 	"profile": {
 		"tagline": "Software Engineer (.NET & Angular)",
-		"bio": "Backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript). Remote from Peru (UTC-5).",
+		"bio": "Backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript).",
 		"location": "Piura, Peru · UTC-5",
-		"workMode": "Remote · Peru",
-		"languages": "English · Spanish",
+		"workMode": "Remote",
+		"languages": "ES / EN",
 		"locationLabel": "Location",
 		"languagesLabel": "Languages",
 		"workModeLabel": "Work mode",
-		"portfolioAction": "View portfolio",
-		"snapshotHeading": "About",
 		"avatarAlt": "Portrait of David Sandoval"
 	},
 	"nav": {
@@ -19,37 +17,29 @@
 	"hero": {
 		"sectionsLabel": "David Sandoval profile and links"
 	},
-	"social": {
-		"heading": "Profiles & channels"
+	"quickAccess": {
+		"heading": "Quick access"
 	},
 	"cta": {
-		"heading": "Work & contact",
-		"description": "Explore my portfolio, download my resume, or email me about software engineering work or collaborations.",
 		"portfolio": {
-			"title": "Portfolio",
-			"description": "Professional experience, selected projects, and detailed engineering work.",
 			"label": "View portfolio"
 		},
 		"resume": {
-			"title": "Resume",
-			"description": "A short overview of my experience and background.",
-			"label": "Download resume"
+			"label": "Download resume",
+			"meta": "PDF · EN"
 		}
 	},
 	"contact": {
-		"title": "Let's talk",
-		"message": "Email me about software engineering work or collaborations.",
 		"buttonText": "Send email",
-		"heading": "Contact",
 		"emailSubject": "Software engineering inquiry"
 	},
 	"projects": {
 		"title": "Featured projects",
-		"description": "A few selected projects.",
 		"repository": "Repository",
-		"projectSite": "Project site",
+		"projectSite": "Live site",
 		"viewCaseStudy": "View case study",
-		"private": "Private project"
+		"private": "Private project",
+		"openSource": "Open source"
 	},
 	"page": {
 		"mainLabel": "David Sandoval professional profile",

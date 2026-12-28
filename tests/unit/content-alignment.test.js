@@ -29,11 +29,13 @@ describe('Hub messaging alignment contract', () => {
 		expect(spanish.profile.tagline).not.toMatch(/full.?stack|\bjr\.?\b|junior/i);
 
 		expect(english.profile.bio).toBe(
-			'Backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript). Remote from Peru (UTC-5).'
+			'Backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript).'
 		);
 		expect(spanish.profile.bio).toBe(
-			'Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript). Remoto desde Perú (UTC-5).'
+			'Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript).'
 		);
+		expect(english.profile.bio).not.toMatch(/remote|utc-5/i);
+		expect(spanish.profile.bio).not.toMatch(/remoto|utc-5/i);
 		expect(english.profile.bio).not.toMatch(
 			/reliable systems|structured problem solving|evidence-driven|complex problems|engineering excellence|debugging|validation/i
 		);
@@ -43,6 +45,10 @@ describe('Hub messaging alignment contract', () => {
 
 		expect(english.profile).not.toHaveProperty('availability');
 		expect(spanish.profile).not.toHaveProperty('availability');
+		expect(english.profile).not.toHaveProperty('snapshotHeading');
+		expect(spanish.profile).not.toHaveProperty('snapshotHeading');
+		expect(english.profile).not.toHaveProperty('portfolioAction');
+		expect(spanish.profile).not.toHaveProperty('portfolioAction');
 		expect(english.contact.emailSubject).toBe('Software engineering inquiry');
 		expect(spanish.contact.emailSubject).toBe('Consulta de ingeniería de software');
 		expect(JSON.stringify(english)).not.toMatch(
@@ -53,23 +59,31 @@ describe('Hub messaging alignment contract', () => {
 		);
 		expect(english.profile.location).toBe('Piura, Peru · UTC-5');
 		expect(spanish.profile.location).toBe('Piura, Perú · UTC-5');
-		expect(english.profile.workMode).toBe('Remote · Peru');
-		expect(spanish.profile.workMode).toBe('Remoto · Perú');
-		expect(english.profile.snapshotHeading).toBe('About');
-		expect(spanish.profile.snapshotHeading).toBe('Sobre mí');
-		expect(english.cta.heading).toBe('Work & contact');
-		expect(spanish.cta.heading).toBe('Trabajo y contacto');
-		expect(english.cta.description).toMatch(/portfolio.*resume.*email/i);
-		expect(spanish.cta.description).toMatch(/portafolio.*CV.*escríbeme/i);
-		expect(english.cta.portfolio.title).toBe('Portfolio');
-		expect(spanish.cta.portfolio.title).toBe('Portafolio');
-		expect(english.cta.resume.title).toBe('Resume');
+		expect(english.profile.workMode).toBe('Remote');
+		expect(spanish.profile.workMode).toBe('Remoto');
+		expect(english.profile.languages).toBe('ES / EN');
+		expect(spanish.profile.languages).toBe('ES / EN');
+		expect(english.quickAccess.heading).toBe('Quick access');
+		expect(spanish.quickAccess.heading).toBe('Acceso directo');
+		expect(english.cta).not.toHaveProperty('heading');
+		expect(spanish.cta).not.toHaveProperty('heading');
+		expect(english.cta).not.toHaveProperty('description');
+		expect(spanish.cta).not.toHaveProperty('description');
+		expect(english.cta.portfolio.label).toBe('View portfolio');
+		expect(spanish.cta.portfolio.label).toBe('Ver portafolio');
 		expect(english.cta.resume.label).toBe('Download resume');
-		expect(spanish.cta.resume.title).toBe('CV');
+		expect(english.cta.resume.meta).toBe('PDF · EN');
 		expect(spanish.cta.resume.label).toBe('Descargar CV');
+		expect(spanish.cta.resume.meta).toBe('PDF · ES');
+		expect(english.contact.buttonText).toBe('Send email');
+		expect(spanish.contact.buttonText).toBe('Enviar correo');
+		expect(english.projects).not.toHaveProperty('description');
+		expect(spanish.projects).not.toHaveProperty('description');
+		expect(english.projects.projectSite).toBe('Live site');
+		expect(spanish.projects.projectSite).toBe('Ver sitio');
+		expect(english.projects.openSource).toBe('Open source');
+		expect(spanish.projects.openSource).toBe('Código abierto');
 		expect(JSON.stringify(english)).not.toMatch(/résumé/i);
-		expect(english.contact.heading).toBe('Contact');
-		expect(spanish.contact.heading).toBe('Contacto');
 		expect(english.page.mainLabel).toBe('David Sandoval professional profile');
 		expect(spanish.page.mainLabel).toBe('Perfil profesional de David Sandoval');
 		expect(english.seo.ogImageAlt).toBe('David Sandoval | Software Engineer (.NET & Angular)');
@@ -78,6 +92,7 @@ describe('Hub messaging alignment contract', () => {
 		const publicMessaging = JSON.stringify({
 			english: {
 				profile: english.profile,
+				quickAccess: english.quickAccess,
 				cta: english.cta,
 				projects: english.projects,
 				seo: english.seo,
@@ -85,6 +100,7 @@ describe('Hub messaging alignment contract', () => {
 			},
 			spanish: {
 				profile: spanish.profile,
+				quickAccess: spanish.quickAccess,
 				cta: spanish.cta,
 				projects: spanish.projects,
 				seo: spanish.seo,
@@ -97,17 +113,17 @@ describe('Hub messaging alignment contract', () => {
 	});
 
 	test('renders profile metadata separators as semantic HTML entities instead of CSS text content', async () => {
-		const [snapshot, snapshotCss] = await Promise.all([
-			readFile(join(repositoryRoot, 'src/widgets/hero-section/ui/ProfileSnapshot.astro'), 'utf8'),
-			readFile(join(repositoryRoot, 'src/widgets/hero-section/ui/ProfileSnapshot.css'), 'utf8'),
+		const [heroCard, heroCardCss] = await Promise.all([
+			readFile(join(repositoryRoot, 'src/widgets/hero-section/ui/HeroCard.astro'), 'utf8'),
+			readFile(join(repositoryRoot, 'src/widgets/hero-section/ui/HeroCard.css'), 'utf8'),
 		]);
 
-		expect(snapshot).toContain('&middot;');
-		expect(snapshot).toContain('aria-hidden="true"');
-		expect(snapshotCss).not.toContain("content: '·'");
+		expect(heroCard).toContain('&middot;');
+		expect(heroCard).toContain('aria-hidden="true"');
+		expect(heroCardCss).not.toContain("content: '·'");
 	});
 
-	test('keeps Work & contact focused on three professional routes', () => {
+	test('keeps quick access CTA routes focused on portfolio and resume', () => {
 		for (const lang of ['en', 'es']) {
 			const buttons = getCtaButtons(lang);
 			expect(buttons.map(button => button.id)).toEqual(['portfolio', 'resume']);

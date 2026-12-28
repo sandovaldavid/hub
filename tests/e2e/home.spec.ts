@@ -1,14 +1,12 @@
 import { test, expect, type Page } from '@playwright/test';
 
 async function expectProfileMetadata(page: Page, expectedGroups: string[][]) {
-	const metadataItems = page.locator('.profile-snapshot__metadata-item');
+	const metadataItems = page.locator('.hero-card__metadata-item');
 	await expect(metadataItems).toHaveCount(expectedGroups.length);
 
 	for (let itemIndex = 0; itemIndex < expectedGroups.length; itemIndex++) {
 		const expectedParts = expectedGroups[itemIndex];
-		const parts = metadataItems
-			.nth(itemIndex)
-			.locator('dd > span:not(.profile-snapshot__separator)');
+		const parts = metadataItems.nth(itemIndex).locator('dd > span:not(.hero-card__separator)');
 		await expect(parts).toHaveCount(expectedParts.length);
 
 		for (let partIndex = 0; partIndex < expectedParts.length; partIndex++) {
@@ -16,12 +14,10 @@ async function expectProfileMetadata(page: Page, expectedGroups: string[][]) {
 		}
 	}
 
-	const separators = page.locator('.profile-snapshot__separator');
-	await expect(separators).toHaveCount(3);
-	for (let index = 0; index < 3; index++) {
-		await expect(separators.nth(index)).toHaveText('·');
-		await expect(separators.nth(index)).toHaveAttribute('aria-hidden', 'true');
-	}
+	const separators = page.locator('.hero-card__separator');
+	await expect(separators).toHaveCount(1);
+	await expect(separators.first()).toHaveText('·');
+	await expect(separators.first()).toHaveAttribute('aria-hidden', 'true');
 }
 
 test.describe('Home page', () => {
@@ -47,59 +43,76 @@ test.describe('Home page', () => {
 		);
 	});
 
-	test('renders the compact recognition and routing sections', async ({ page }) => {
+	test('renders the compact bento and featured projects sections', async ({ page }) => {
 		await page.goto('/');
 		await expect(page.locator('main')).toBeVisible();
 		await expect(page.locator('[aria-labelledby="hero-heading"]')).toBeVisible();
-		await expect(page.locator('[aria-labelledby="social-heading"]')).toBeVisible();
-		await expect(page.locator('[aria-labelledby="cta-heading"]')).toBeVisible();
-		await expect(page.locator('[aria-labelledby="contact-heading"]')).toBeVisible();
+		await expect(page.locator('[aria-labelledby="quick-access-heading"]')).toBeVisible();
 		await expect(page.locator('[aria-labelledby="featured-projects-title"]')).toBeVisible();
+		await expect(page.locator('[data-layout-section="actions"]')).toHaveCount(0);
 	});
 
 	test('uses a clear human-first heading hierarchy', async ({ page }) => {
 		await page.goto('/');
 
 		await expect(page.getByRole('heading', { level: 1, name: 'David Sandoval' })).toHaveCount(1);
-		await expect(page.getByRole('heading', { level: 2, name: 'About' })).toBeVisible();
-		await expect(page.getByRole('heading', { level: 2, name: 'Work & contact' })).toBeVisible();
+		await expect(page.getByRole('heading', { level: 2, name: 'Quick access' })).toBeVisible();
 		await expect(page.getByRole('heading', { level: 2, name: 'Featured projects' })).toBeVisible();
-		await expect(page.getByRole('heading', { level: 3, name: 'Portfolio' })).toBeVisible();
-		await expect(page.getByRole('heading', { level: 3, name: 'Resume' })).toBeVisible();
-		await expect(page.getByRole('heading', { level: 3, name: "Let's talk" })).toBeVisible();
-		await expect(page.locator('.work-route-card__title')).toHaveCount(3);
+		await expect(page.getByRole('heading', { level: 2, name: 'About' })).toHaveCount(0);
+		await expect(page.getByRole('heading', { level: 2, name: 'Work & contact' })).toHaveCount(0);
+		await expect(page.locator('.work-route-card__title')).toHaveCount(0);
 	});
 
-	test('hero exposes clear positioning and routes first to the portfolio', async ({ page }) => {
-		await page.setViewportSize({ width: 1280, height: 720 });
+	test('hero bento exposes clear positioning and quick access routes without duplication', async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 1280, height: 900 });
 		await page.goto('/');
 
 		await expect(page.getByRole('heading', { level: 1, name: 'David Sandoval' })).toBeVisible();
 		await expect(page.getByText('Software Engineer (.NET & Angular)')).toBeVisible();
 		await expect(page.locator('.hero-card__availability')).toHaveCount(0);
-		await expectProfileMetadata(page, [
-			['Piura, Peru', 'UTC-5'],
-			['English', 'Spanish'],
-			['Remote', 'Peru'],
-		]);
+		await expect(page.locator('.hero-card__primary-action')).toHaveCount(0);
+		await expectProfileMetadata(page, [['Piura, Peru', 'UTC-5'], ['Remote'], ['ES / EN']]);
 		await expect(
 			page.getByText(
-				'Backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript). Remote from Peru (UTC-5).'
+				'Backend-oriented Software Engineer (.NET, SQL Server, MongoDB) with hands-on frontend experience (Angular, TypeScript).'
 			)
 		).toBeVisible();
 
-		const portfolioLink = page.locator(
-			'.hero-card__primary-action[href="https://sandovaldavid.com"]'
-		);
+		const portfolioLink = page.locator('.quick-access__primary[href="https://sandovaldavid.com"]');
 		await expect(portfolioLink).toBeVisible();
 		await expect(portfolioLink).toHaveText('View portfolio');
 		await expect(portfolioLink).toHaveAttribute('target', '_blank');
 		await expect(portfolioLink).toHaveAttribute('rel', /noopener/);
 		await expect(portfolioLink).toHaveAttribute('data-conversion-event', 'portfolio_opened');
+		await expect(portfolioLink).toHaveAttribute('data-conversion-position', 'hero');
 		await expect(portfolioLink).toHaveAttribute('data-conversion-item', 'portfolio');
+
+		const resumeLink = page.locator(
+			'.quick-access__secondary[href="https://sandovaldavid.com/resume/david-sandoval-resume.pdf"]'
+		);
+		await expect(resumeLink).toBeVisible();
+		await expect(resumeLink).toContainText('Download resume');
+		await expect(resumeLink).toHaveAttribute('data-conversion-event', 'resume_downloaded');
+		await expect(resumeLink).toHaveAttribute('data-conversion-position', 'primary-cta');
+
+		const emailLink = page.locator(
+			'.quick-access__secondary[href^="mailto:hello@sandovaldavid.com"]'
+		);
+		await expect(emailLink).toBeVisible();
+		await expect(emailLink).toContainText('Send email');
+		await expect(emailLink).toHaveAttribute(
+			'href',
+			'mailto:hello@sandovaldavid.com?subject=Software%20engineering%20inquiry'
+		);
+		await expect(emailLink).toHaveAttribute('data-conversion-event', 'contact_clicked');
+		await expect(emailLink).toHaveAttribute('data-conversion-position', 'contact');
 
 		await page.setViewportSize({ width: 390, height: 844 });
 		await expect(portfolioLink).toBeVisible();
+		await expect(resumeLink).toBeVisible();
+		await expect(emailLink).toBeVisible();
 	});
 
 	test('keeps professional profiles focused on LinkedIn and GitHub', async ({ page }) => {
@@ -129,46 +142,6 @@ test.describe('Home page', () => {
 		expect(count).toBeGreaterThan(0);
 		for (let index = 0; index < count; index++) {
 			await expect(externalLinks.nth(index)).toHaveAttribute('rel', /noopener/);
-		}
-	});
-
-	test('keeps Work & contact focused on portfolio, resume and email with button-only interactions', async ({
-		page,
-	}) => {
-		await page.goto('/');
-
-		const routeCards = page.locator('[data-work-route-card]');
-		await expect(routeCards).toHaveCount(3);
-		await expect(page.locator('a[data-work-route-card]')).toHaveCount(0);
-
-		const primaryActions = page.locator(
-			'.work-route-card__action[data-conversion-position="primary-cta"]'
-		);
-		await expect(primaryActions).toHaveCount(2);
-
-		const portfolio = primaryActions.filter({ hasText: 'View portfolio' });
-		await expect(portfolio).toHaveCount(1);
-		await expect(portfolio).toHaveAttribute('href', 'https://sandovaldavid.com');
-		await expect(portfolio).toHaveAttribute('data-conversion-event', 'portfolio_opened');
-
-		const resume = primaryActions.filter({ hasText: 'Download resume' });
-		await expect(resume).toHaveAttribute(
-			'href',
-			'https://sandovaldavid.com/resume/david-sandoval-resume.pdf'
-		);
-		await expect(resume).toHaveAttribute('data-conversion-event', 'resume_downloaded');
-		await expect(
-			page.locator('.work-route-card__action[href="#featured-projects-title"]')
-		).toHaveCount(0);
-		await expect(
-			page.locator('.work-route-card__action[href="https://github.com/sandovaldavid"]')
-		).toHaveCount(0);
-		await expect(page.locator('.work-route-card__action[href^="mailto:"]')).toHaveCount(1);
-
-		for (let index = 0; index < 3; index++) {
-			await expect(routeCards.nth(index).locator(':scope > .work-route-card__action')).toHaveCount(
-				1
-			);
 		}
 	});
 
@@ -215,50 +188,45 @@ test.describe('Home page', () => {
 });
 
 test.describe('Spanish version (/es/)', () => {
-	test('loads natural Spanish positioning and routing', async ({ page }) => {
+	test('loads natural Spanish positioning and quick access routing', async ({ page }) => {
 		await page.goto('/es/');
 		await expect(page).toHaveTitle('David Sandoval | Software Engineer (.NET & Angular)');
 		await expect(page.getByText('Software Engineer (.NET & Angular)')).toBeVisible();
 		await expect(page.locator('.hero-card__availability')).toHaveCount(0);
-		await expectProfileMetadata(page, [
-			['Piura, Perú', 'UTC-5'],
-			['Inglés', 'Español'],
-			['Remoto', 'Perú'],
-		]);
+		await expect(page.locator('.hero-card__primary-action')).toHaveCount(0);
+		await expectProfileMetadata(page, [['Piura, Perú', 'UTC-5'], ['Remoto'], ['ES / EN']]);
 		await expect(
 			page.getByText(
-				'Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript). Remoto desde Perú (UTC-5).'
+				'Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript).'
 			)
 		).toBeVisible();
-		await expect(page.getByRole('heading', { level: 2, name: 'Sobre mí' })).toBeVisible();
-		await expect(page.getByRole('heading', { level: 2, name: 'Trabajo y contacto' })).toBeVisible();
+		await expect(page.getByRole('heading', { level: 2, name: 'Acceso directo' })).toBeVisible();
 		await expect(
 			page.getByRole('heading', { level: 2, name: 'Proyectos destacados' })
 		).toBeVisible();
-		await expect(page.getByRole('heading', { level: 3, name: 'Portafolio' })).toBeVisible();
-		await expect(page.getByRole('heading', { level: 3, name: 'CV' })).toBeVisible();
-		await expect(page.getByRole('heading', { level: 3, name: 'Conversemos' })).toBeVisible();
-
-		const portfolioLink = page.locator(
-			'.hero-card__primary-action[href="https://sandovaldavid.com"]'
+		await expect(page.getByRole('heading', { level: 2, name: 'Sobre mí' })).toHaveCount(0);
+		await expect(page.getByRole('heading', { level: 2, name: 'Trabajo y contacto' })).toHaveCount(
+			0
 		);
+
+		const portfolioLink = page.locator('.quick-access__primary[href="https://sandovaldavid.com"]');
 		await expect(portfolioLink).toHaveText('Ver portafolio');
 		await expect(portfolioLink).toHaveAttribute('data-conversion-event', 'portfolio_opened');
 
-		const primaryActions = page.locator(
-			'.work-route-card__action[data-conversion-position="primary-cta"]'
+		const resumeLink = page.locator(
+			'.quick-access__secondary[href="https://sandovaldavid.com/resume/david-sandoval-resume-es.pdf"]'
 		);
-		await expect(primaryActions).toHaveCount(2);
-		const portfolio = primaryActions.filter({ hasText: 'Ver portafolio' });
-		await expect(portfolio).toHaveAttribute('href', 'https://sandovaldavid.com');
-		await expect(portfolio).toHaveAttribute('data-conversion-event', 'portfolio_opened');
-		const resume = primaryActions.filter({ hasText: 'Descargar CV' });
-		await expect(resume).toHaveAttribute(
+		await expect(resumeLink).toContainText('Descargar CV');
+		await expect(resumeLink).toHaveAttribute('data-conversion-event', 'resume_downloaded');
+
+		const emailLink = page.locator(
+			'.quick-access__secondary[href^="mailto:hello@sandovaldavid.com"]'
+		);
+		await expect(emailLink).toContainText('Enviar correo');
+		await expect(emailLink).toHaveAttribute(
 			'href',
-			'https://sandovaldavid.com/resume/david-sandoval-resume-es.pdf'
+			'mailto:hello@sandovaldavid.com?subject=Consulta%20de%20ingenier%C3%ADa%20de%20software'
 		);
-		await expect(resume).toHaveAttribute('data-conversion-event', 'resume_downloaded');
-		await expect(page.locator('[data-work-route-card]')).toHaveCount(3);
 	});
 
 	test('uses localized semantics and hreflang', async ({ page }) => {

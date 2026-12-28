@@ -1,0 +1,115 @@
+---
+import SocialGrid from '@widgets/social-grid/ui/SocialGrid.astro';
+import type { SocialLink } from '@entities/social-link/model/types';
+import type { CtaDefinition } from '@shared/model/cta';
+import { useTranslations, type Lang } from '@shared/i18n';
+import BriefcaseIcon from '@shared/assets/cta-icons/briefcase.svg?raw';
+import EmailIcon from '@shared/assets/cta-icons/email.svg?raw';
+import './QuickAccessPanel.css';
+
+interface Props {
+	lang: Lang;
+	ctaButtons: CtaDefinition[];
+	email: string;
+	socialLinks: SocialLink[];
+}
+
+const { lang, ctaButtons, email, socialLinks } = Astro.props;
+const t = useTranslations(lang);
+
+const portfolioAction = ctaButtons.find(button => button.id === 'portfolio');
+const resumeAction = ctaButtons.find(button => button.id === 'resume');
+if (!portfolioAction || !resumeAction) {
+	throw new Error('QuickAccessPanel requires both "portfolio" and "resume" CTA definitions.');
+}
+
+const emailLabel = t('contact.buttonText');
+const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(t('contact.emailSubject'))}`;
+---
+
+<div class="quick-access">
+	<h2 id="quick-access-heading" class="quick-access__heading">
+		{t('quickAccess.heading')}
+	</h2>
+
+	<div class="quick-access__actions">
+		<a
+			href={portfolioAction.href}
+			class="quick-access__primary"
+			target={portfolioAction.external ? '_blank' : undefined}
+			rel={portfolioAction.external ? 'noopener noreferrer' : undefined}
+			data-conversion-event={portfolioAction.conversionEvent}
+			data-conversion-position="hero"
+			data-conversion-item={portfolioAction.id}>
+			<span>{t('cta.portfolio.label')}</span>
+			<svg
+				class="quick-access__arrow"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true">
+				<path d="M5 12h14" />
+				<path d="m13 6 6 6-6 6" />
+			</svg>
+		</a>
+
+		<a
+			href={resumeAction.href}
+			class="quick-access__secondary"
+			target={resumeAction.external ? '_blank' : undefined}
+			rel={resumeAction.external ? 'noopener noreferrer' : undefined}
+			data-conversion-event={resumeAction.conversionEvent}
+			data-conversion-position="primary-cta"
+			data-conversion-item={resumeAction.id}>
+			<span class="quick-access__icon" aria-hidden="true" set:html={BriefcaseIcon} />
+			<span class="quick-access__text">
+				<span class="quick-access__label">{t('cta.resume.label')}</span>
+				<span class="quick-access__meta">{t('cta.resume.meta')}</span>
+			</span>
+			<svg
+				class="quick-access__arrow"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true">
+				<path d="M5 12h14" />
+				<path d="m13 6 6 6-6 6" />
+			</svg>
+		</a>
+
+		<a
+			href={mailtoLink}
+			class="quick-access__secondary"
+			data-conversion-event="contact_clicked"
+			data-conversion-position="contact"
+			data-conversion-item="email">
+			<span class="quick-access__icon" aria-hidden="true" set:html={EmailIcon} />
+			<span class="quick-access__text">
+				<span class="quick-access__label">{emailLabel}</span>
+				<span class="quick-access__meta">{email}</span>
+			</span>
+			<svg
+				class="quick-access__arrow"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true">
+				<path d="M5 12h14" />
+				<path d="m13 6 6 6-6 6" />
+			</svg>
+		</a>
+
+		<div class="quick-access__social">
+			<SocialGrid links={socialLinks} priorities={['primary', 'secondary']} variant="compact" />
+		</div>
+	</div>
+</div>

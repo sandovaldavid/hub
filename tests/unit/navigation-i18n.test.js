@@ -50,17 +50,18 @@ describe('Navigation and i18n control contracts (#90, #91)', () => {
 		expect(styles).not.toContain('content: attr(');
 	});
 
-	test('HeroCard exposes primary resume CTA across all viewports', async () => {
-		const heroAstro = await readFile(
-			join(repositoryRoot, 'src/widgets/hero-section/ui/HeroCard.astro'),
-			'utf8'
-		);
-		const heroCss = await readFile(
-			join(repositoryRoot, 'src/widgets/hero-section/ui/HeroCard.css'),
-			'utf8'
-		);
+	test('HeroCard stays focused on identity while QuickAccessPanel owns the primary CTA', async () => {
+		const [heroAstro, heroCss, quickAccessAstro] = await Promise.all([
+			readFile(join(repositoryRoot, 'src/widgets/hero-section/ui/HeroCard.astro'), 'utf8'),
+			readFile(join(repositoryRoot, 'src/widgets/hero-section/ui/HeroCard.css'), 'utf8'),
+			readFile(join(repositoryRoot, 'src/widgets/quick-access/ui/QuickAccessPanel.astro'), 'utf8'),
+		]);
 
-		expect(heroAstro).not.toContain('hero-card__primary-action--mobile-only');
-		expect(heroCss).not.toContain('hero-card__primary-action--mobile-only');
+		expect(heroAstro).not.toContain('hero-card__primary-action');
+		expect(heroCss).not.toContain('hero-card__primary-action');
+		expect(heroAstro).not.toContain('hero-card__availability');
+		expect(heroCss).not.toContain('hero-card__availability');
+		expect(quickAccessAstro).toContain('quick-access__primary');
+		expect(quickAccessAstro).toContain("t('cta.portfolio.label')");
 	});
 });

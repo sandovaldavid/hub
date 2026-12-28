@@ -1,0 +1,96 @@
+@reference '@shared/styles/global.css';
+
+.quick-access {
+	@apply flex h-full w-full min-w-0 flex-col gap-3;
+}
+
+.quick-access__heading {
+	@apply m-0 text-left text-xs font-semibold uppercase tracking-[0.12em];
+	color: var(--channel-accent-primary);
+}
+
+.quick-access__actions {
+	@apply flex flex-1 flex-col justify-between gap-2.5 lg:gap-3;
+}
+
+.quick-access__primary {
+	@apply inline-flex min-h-[3.375rem] w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold no-underline transition-all duration-200 ease-out sm:text-[0.9375rem];
+	background-color: var(--button-primary-background);
+	color: var(--button-primary-content);
+}
+
+.quick-access__primary:active {
+	@apply scale-[0.99];
+	background-color: var(--button-primary-background-active);
+}
+
+.quick-access__secondary {
+	@apply flex min-h-[4.25rem] w-full min-w-0 items-center gap-3 rounded-xl border px-3.5 py-2.5 no-underline transition-all duration-200 ease-out sm:px-4;
+	background-color: var(--card-background-muted);
+	border-color: var(--card-edge);
+	color: var(--channel-content-strong);
+}
+
+.quick-access__secondary:active {
+	@apply scale-[0.99];
+}
+
+.quick-access__icon {
+	@apply flex size-9 shrink-0 items-center justify-center rounded-lg border;
+	background-color: var(--channel-surface-default);
+	border-color: var(--card-edge);
+	color: var(--channel-accent-primary);
+}
+
+.quick-access__icon svg {
+	@apply size-[1.125rem];
+}
+
+.quick-access__text {
+	@apply flex min-w-0 flex-1 flex-col gap-0.5;
+}
+
+.quick-access__label {
+	@apply break-words text-sm font-semibold leading-tight;
+	color: var(--channel-content-strong);
+}
+
+.quick-access__meta {
+	@apply truncate text-xs leading-snug;
+	color: var(--channel-content-muted);
+}
+
+.quick-access__arrow {
+	@apply size-4 shrink-0 transition-transform duration-200 ease-out;
+	color: currentColor;
+}
+
+.quick-access__secondary .quick-access__arrow {
+	color: var(--channel-content-muted);
+}
+
+.quick-access__social {
+	@apply pt-0.5;
+}
+
+@media (hover: hover) {
+	.quick-access__primary:hover {
+		@apply -translate-y-0.5;
+		background-color: var(--button-primary-background-hover);
+	}
+
+	.quick-access__primary:hover .quick-access__arrow {
+		@apply translate-x-0.5;
+	}
+
+	.quick-access__secondary:hover {
+		@apply -translate-y-0.5;
+		background-color: var(--control-background-hover);
+		border-color: var(--control-edge-hover);
+	}
+
+	.quick-access__secondary:hover .quick-access__arrow {
+		@apply translate-x-0.5;
+		color: var(--channel-accent-primary);
+	}
+}

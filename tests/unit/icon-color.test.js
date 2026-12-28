@@ -8,19 +8,16 @@ const read = path => readFile(join(repositoryRoot, path), 'utf8');
 
 describe('theme-aware icon color contract', () => {
 	test('uses the canonical mail glyph for the contact action and inherits button color', async () => {
-		const [emailIcon, contactCta, workRouteCard] = await Promise.all([
+		const [emailIcon, quickAccess] = await Promise.all([
 			read('src/shared/assets/cta-icons/email.svg'),
-			read('src/widgets/contact-cta/ui/ContactCTA.astro'),
-			read('src/widgets/cta-section/ui/WorkRouteCard.astro'),
+			read('src/widgets/quick-access/ui/QuickAccessPanel.astro'),
 		]);
 
 		expect(emailIcon).toContain('viewBox="0 0 24 24"');
 		expect(emailIcon).toContain('stroke="currentColor"');
 		expect(emailIcon).not.toMatch(/#fff(?:fff)?\b|\bwhite\b/i);
-		expect(contactCta).toContain('actionIcon="email"');
-		expect(contactCta).not.toContain('@shared/assets/sent.svg');
-		expect(workRouteCard).toContain("EmailIcon from '@shared/assets/cta-icons/email.svg?raw'");
-		expect(workRouteCard).toContain('work-route-card__action button-secondary');
-		expect(workRouteCard).toContain('email: EmailIcon');
+		expect(quickAccess).toContain("EmailIcon from '@shared/assets/cta-icons/email.svg?raw'");
+		expect(quickAccess).not.toContain('@shared/assets/sent.svg');
+		expect(quickAccess).toContain('set:html={EmailIcon}');
 	});
 });

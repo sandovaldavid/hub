@@ -11,7 +11,7 @@ for (const theme of THEMES) {
 		await page.goto('/');
 
 		const portfolioAction = page.locator(
-			'.hero-card__primary-action[href="https://sandovaldavid.com"]'
+			'.quick-access__primary[href="https://sandovaldavid.com"]'
 		);
 		await expect(portfolioAction).toBeVisible();
 		const styles = await portfolioAction.evaluate(element => {
