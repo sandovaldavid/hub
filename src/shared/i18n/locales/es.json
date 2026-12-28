@@ -1,15 +1,13 @@
 {
 	"profile": {
 		"tagline": "Software Engineer (.NET & Angular)",
-		"bio": "Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript). Remoto desde Perú (UTC-5).",
+		"bio": "Ingeniero de Software orientado a backend (.NET, SQL Server, MongoDB) con experiencia práctica en frontend (Angular, TypeScript).",
 		"location": "Piura, Perú · UTC-5",
-		"workMode": "Remoto · Perú",
-		"languages": "Inglés · Español",
+		"workMode": "Remoto",
+		"languages": "ES / EN",
 		"locationLabel": "Ubicación",
 		"languagesLabel": "Idiomas",
 		"workModeLabel": "Modalidad",
-		"portfolioAction": "Ver portafolio",
-		"snapshotHeading": "Sobre mí",
 		"avatarAlt": "Retrato de David Sandoval"
 	},
 	"nav": {
@@ -19,37 +17,29 @@
 	"hero": {
 		"sectionsLabel": "Perfil y enlaces de David Sandoval"
 	},
-	"social": {
-		"heading": "Perfiles y canales"
+	"quickAccess": {
+		"heading": "Acceso directo"
 	},
 	"cta": {
-		"heading": "Trabajo y contacto",
-		"description": "Explora mi portafolio, descarga mi CV o escríbeme sobre proyectos de ingeniería de software o colaboraciones.",
 		"portfolio": {
-			"title": "Portafolio",
-			"description": "Experiencia profesional, proyectos seleccionados y trabajo de ingeniería con mayor detalle.",
 			"label": "Ver portafolio"
 		},
 		"resume": {
-			"title": "CV",
-			"description": "Un resumen breve de mi experiencia y formación.",
-			"label": "Descargar CV"
+			"label": "Descargar CV",
+			"meta": "PDF · ES"
 		}
 	},
 	"contact": {
-		"title": "Conversemos",
-		"message": "Escríbeme por correo sobre proyectos de ingeniería de software o colaboraciones.",
 		"buttonText": "Enviar correo",
-		"heading": "Contacto",
 		"emailSubject": "Consulta de ingeniería de software"
 	},
 	"projects": {
 		"title": "Proyectos destacados",
-		"description": "Algunos proyectos seleccionados.",
 		"repository": "Repositorio",
-		"projectSite": "Sitio del proyecto",
+		"projectSite": "Ver sitio",
 		"viewCaseStudy": "Ver caso de estudio",
-		"private": "Proyecto privado"
+		"private": "Proyecto privado",
+		"openSource": "Código abierto"
 	},
 	"page": {
 		"mainLabel": "Perfil profesional de David Sandoval",

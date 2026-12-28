@@ -9,10 +9,11 @@ for (const route of [
 			'A local-first .NET MCP server that keeps structured Obsidian knowledge available across AI-agent sessions.',
 		yukidokeTitle: 'Yukidoke · Household finance platform',
 		ociTitle: 'OCI ARM Hunter · Oracle Cloud capacity automation',
-		projectSite: 'Project site',
+		projectSite: 'Live site',
 		caseStudy: 'View case study',
 		caseStudyUrl: 'https://sandovaldavid.com/projects/yukidoke',
 		privateProject: 'Private project',
+		openSource: 'Open source',
 	},
 	{
 		path: '/es/',
@@ -22,10 +23,11 @@ for (const route of [
 			'Un servidor MCP local-first en .NET que mantiene conocimiento estructurado de Obsidian disponible entre sesiones de agentes de IA.',
 		yukidokeTitle: 'Yukidoke · Plataforma financiera para hogares',
 		ociTitle: 'OCI ARM Hunter · Automatización de capacidad en Oracle Cloud',
-		projectSite: 'Sitio del proyecto',
+		projectSite: 'Ver sitio',
 		caseStudy: 'Ver caso de estudio',
 		caseStudyUrl: 'https://sandovaldavid.com/es/projects/yukidoke',
 		privateProject: 'Proyecto privado',
+		openSource: 'Código abierto',
 	},
 ]) {
 	test.describe(`featured projects for ${route.path}`, () => {
@@ -79,6 +81,14 @@ for (const route of [
 				'href',
 				'https://github.com/sandovaldavid/oci-arm-hunter'
 			);
+
+			const kiokuBadge = kiokuCard.locator('.featured-project-card__privacy-badge');
+			await expect(kiokuBadge).toHaveText(route.openSource);
+			await expect(kiokuBadge).toBeVisible();
+
+			const ociBadge = ociCard.locator('.featured-project-card__privacy-badge');
+			await expect(ociBadge).toHaveText(route.openSource);
+			await expect(ociBadge).toBeVisible();
 
 			const privateBadge = yukidokeCard.locator('.featured-project-card__privacy-badge');
 			await expect(privateBadge).toHaveText(route.privateProject);

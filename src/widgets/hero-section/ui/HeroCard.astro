@@ -5,11 +5,15 @@ import './HeroCard.css';
 
 type Props = HeroCardProps;
 
-const { profile, availability, primaryAction } = Astro.props;
+const { profile, metadata } = Astro.props;
+const localizedMetadata = metadata.map(item => ({
+	...item,
+	parts: item.value.split(/\s*·\s*/u),
+}));
 ---
 
-<div class="hero-card__content hero-card__content--compact">
-	<div class="hero-card__identity--compact grid w-full grid-cols-1 items-center gap-3 md:gap-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-5">
+<div class="hero-card__content">
+	<div class="hero-card__identity">
 		<div class="hero-card__header">
 			<div class="hero-card__avatar-wrapper">
 				<ProfileAvatar
@@ -22,32 +26,34 @@ const { profile, availability, primaryAction } = Astro.props;
 		</div>
 
 		<div class="hero-card__body">
-			<h1
-				id="hero-heading"
-				class="font-display m-0 text-center text-[1.625rem] font-extrabold leading-tight text-channel-content-strong sm:text-[1.75rem] lg:text-left lg:text-[2rem] xl:text-[2.125rem]">
+			<h1 id="hero-heading" class="hero-card__name font-display">
 				{profile.name}
 			</h1>
 			{profile.tagline && <p class="hero-card__tagline">{profile.tagline}</p>}
-			<div class="hero-card__identity-actions">
-				{availability && (
-					<p class="hero-card__availability">
-						<span class="hero-card__availability-indicator" aria-hidden="true" />
-						<span class="hero-card__availability-text">{availability}</span>
-					</p>
-				)}
-				{primaryAction && (
-					<a
-						class="hero-card__primary-action"
-						href={primaryAction.href}
-						target={primaryAction.external ? '_blank' : undefined}
-						rel={primaryAction.external ? 'noopener noreferrer' : undefined}
-						data-conversion-event={primaryAction.conversionEvent}
-						data-conversion-position="hero"
-						data-conversion-item={primaryAction.conversionItem}>
-						{primaryAction.label}
-					</a>
-				)}
-			</div>
 		</div>
 	</div>
+
+	{profile.bio && <p class="hero-card__bio">{profile.bio}</p>}
+
+	{localizedMetadata.length > 0 && (
+		<dl class="hero-card__metadata">
+			{localizedMetadata.map(item => (
+				<div class="hero-card__metadata-item">
+					<dt class="sr-only">{item.label}</dt>
+					<dd>
+						{item.parts.map((part, partIndex) => (
+							<>
+								{partIndex > 0 && (
+									<span class="hero-card__separator" aria-hidden="true">
+										&middot;
+									</span>
+								)}
+								<span>{part}</span>
+							</>
+						))}
+					</dd>
+				</div>
+			))}
+		</dl>
+	)}
 </div>
