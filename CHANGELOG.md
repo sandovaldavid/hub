@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/sandovaldavid/hub/compare/v2.2.0...v2.3.0) (2026-12-28)
+
+
+### Features
+
+* **layout:** adopt compact bento hub layout ([#266](https://github.com/sandovaldavid/hub/issues/266)) ([7d93f30](https://github.com/sandovaldavid/hub/commit/7d93f305ebe4f4c4c90c9d911d912dd7c0bbd9df))
+
 ## [2.2.0](https://github.com/sandovaldavid/hub/compare/v2.1.0...v2.2.0) (2026-12-26)
 
 
